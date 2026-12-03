@@ -1,9 +1,0 @@
-{
-    "version":  "1.0.0",
-    "releaseDate":  "2026-12-03",
-    "exe":  "StoreHelper.exe",
-    "exeSha256":  "7f53419b742a0b77ce354774e24390ff61210b924dccacfaee235ee1e10efa93",
-    "exeSize":  72737174,
-    "zip":  "StoreHelper.zip",
-    "zipSha256":  "1521cc5db1474215b3ae4ffb6a26524cad49afaf1263a31dfd1fbe53e340abd8"
-}
