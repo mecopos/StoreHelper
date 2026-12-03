@@ -1,0 +1,102 @@
+<Window x:Class="StoreHelper.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="StoreHelper - MECOPOS" Icon="storehelper.ico" Height="820" Width="1320" MinHeight="660" MinWidth="1100"
+        Background="{StaticResource Bg}" FontFamily="Segoe UI" TextOptions.TextFormattingMode="Display"
+        WindowStartupLocation="CenterScreen" SourceInitialized="Window_SourceInitialized">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="232"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ============ KENAR MENÜ ============ -->
+        <Border Background="{StaticResource Sidebar}" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="14,18,14,14">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,0,0,26">
+                    <Border Width="38" Height="38" CornerRadius="10">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#3B82F6" Offset="0"/>
+                                <GradientStop Color="#7C3AED" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="&#xE8EC;" Style="{StaticResource Mdl}" FontSize="18" Foreground="White"/>
+                    </Border>
+                    <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="MECOPOS" FontSize="17" FontWeight="Black" Foreground="#D7DEE8"/>
+                        <TextBlock Text="STORE HELPER" FontSize="10.5" Foreground="{StaticResource Muted}" Margin="1,-1,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Senkron kutusu -->
+                <Border DockPanel.Dock="Bottom" Background="#121822" BorderBrush="{StaticResource CardBorder}" BorderThickness="1"
+                        CornerRadius="12" Padding="12">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="ConnDot" Width="9" Height="9" Fill="#6B7280" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="ConnText" Text="Bağlı değil" Foreground="{StaticResource Text}" FontSize="12.5"
+                                       Margin="8,0,0,0" TextTrimming="CharacterEllipsis" MaxWidth="160"/>
+                        </StackPanel>
+                        <TextBlock x:Name="SyncInfo" Text="Henüz senkron yapılmadı" Foreground="{StaticResource Muted}" FontSize="11.5"
+                                   Margin="17,3,0,10" TextWrapping="Wrap"/>
+                        <Button x:Name="SyncBtn" Style="{StaticResource RangeBtn}" Height="38" FontSize="13.5" Margin="0" Click="Sync_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="SyncIcon" Text="&#xE895;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,8,0"
+                                           RenderTransformOrigin="0.5,0.5">
+                                    <TextBlock.RenderTransform><RotateTransform x:Name="SyncSpin"/></TextBlock.RenderTransform>
+                                </TextBlock>
+                                <TextBlock x:Name="SyncBtnText" Text="Senkronize et" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel>
+                    <RadioButton Style="{StaticResource NavBtn}" Tag="&#xE80F;" Content="Özet" x:Name="NavHome" Checked="Nav_Checked" CommandParameter="home"/>
+                    <RadioButton Style="{StaticResource NavBtn}" Tag="&#xE7BF;" Content="Ürünler" x:Name="NavProducts" Checked="Nav_Checked" CommandParameter="products"/>
+                    <RadioButton Style="{StaticResource NavBtn}" Tag="&#xE749;" Content="Etiket Bas" x:Name="NavPrint" Checked="Nav_Checked" CommandParameter="print"/>
+                    <RadioButton Style="{StaticResource NavBtn}" Tag="&#xE70F;" Content="Etiket Tasarımı" x:Name="NavDesigner" Checked="Nav_Checked" CommandParameter="designer"/>
+                    <RadioButton Style="{StaticResource NavBtn}" Tag="&#xE7C1;" Content="Terazi Aktarım" x:Name="NavScales" Checked="Nav_Checked" CommandParameter="scales"/>
+                    <RadioButton Style="{StaticResource NavBtn}" Tag="&#xE713;" Content="Ayarlar" x:Name="NavSettings" Checked="Nav_Checked" CommandParameter="settings"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ============ İÇERİK ============ -->
+        <ContentControl x:Name="Host" Grid.Column="1" Margin="24,20,24,20" Focusable="False"/>
+
+        <!-- ============ BİLDİRİM ============ -->
+        <Border x:Name="Toast" Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,26,24"
+                Background="#1F2633" BorderBrush="#33415A" BorderThickness="1" CornerRadius="12" Padding="14,11"
+                Visibility="Collapsed" Opacity="0" MaxWidth="460" IsHitTestVisible="False">
+            <Border.Effect><DropShadowEffect BlurRadius="20" ShadowDepth="4" Opacity="0.5"/></Border.Effect>
+            <StackPanel Orientation="Horizontal">
+                <Border x:Name="ToastIconBg" Width="24" Height="24" CornerRadius="12" Background="#14532D" VerticalAlignment="Top">
+                    <TextBlock x:Name="ToastIcon" Text="&#xE73E;" Style="{StaticResource Mdl}" FontSize="11" Foreground="#86EFAC"/>
+                </Border>
+                <TextBlock x:Name="ToastText" Foreground="{StaticResource Text}" FontSize="13.5" TextWrapping="Wrap" MaxWidth="400"
+                           Margin="11,2,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ============ ONAY / UYARI PENCERESİ ============ -->
+        <Grid x:Name="Modal" Grid.ColumnSpan="2" Background="#B3080B10" Visibility="Collapsed">
+            <Border Style="{StaticResource Card}" Width="440" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="22,20">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border x:Name="ModalIconBg" Style="{StaticResource CardIcon}" Background="#78350F">
+                            <TextBlock x:Name="ModalIcon" Text="&#xE7BA;" Style="{StaticResource Mdl}" Foreground="#FCD34D"/>
+                        </Border>
+                        <TextBlock x:Name="ModalTitle" Style="{StaticResource CardTitle}" FontSize="16"/>
+                    </StackPanel>
+                    <TextBlock x:Name="ModalText" Style="{StaticResource Body}" Foreground="#C3CCD9" Margin="0,14,0,20" LineHeight="20"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="ModalCancel" Style="{StaticResource GhostBtn}" Content="Vazgeç" Click="ModalCancel_Click"/>
+                        <Button x:Name="ModalOk" Style="{StaticResource Btn}" Content="Tamam" Margin="0" Click="ModalOk_Click" IsDefault="True"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
